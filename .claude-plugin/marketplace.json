@@ -12,7 +12,7 @@
       "name": "doc-skills",
       "source": "./plugins/doc-skills",
       "description": "Reviewer & Generator commands, a doc-coverage skill, a doc-auditor agent, and remote MCP servers."
-    }
+    },
      {
       "name": "word-to-dita",
       "source": "./plugins/word-to-dita",
