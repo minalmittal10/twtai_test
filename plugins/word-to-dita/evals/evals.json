@@ -1,0 +1,24 @@
+{
+  "skill_name": "word-to-dita",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Convert Capstone/resources/user_manual.docx to DITA. Create a topic for each heading, put the WARNING paragraphs in caution tags, and write the topics and the ditamap to Capstone/output.",
+      "expected_output": "17 .dita topics (one per Heading 1/2 in the body), one .ditamap nesting Heading 2 topics under their Heading 1 chapter, all warnings in <caution>, placeholders and text unchanged, no invented section 9.",
+      "files": ["resources/user_manual.docx"],
+      "expectations": [
+        "Creates exactly one topic per Heading 1 and Heading 2 in the document body (17 topics)",
+        "Does not create a topic for '9. Warranty and Support', which exists only in the table of contents",
+        "Every WARNING paragraph appears inside a <caution> element",
+        "Every paragraph of body text from the docx appears verbatim in the DITA output",
+        "Bracketed placeholders such as [XX] and [CONTROL] are kept unchanged",
+        "Numbered steps in 5.2 Basic Operation are <ol>, not <ul>",
+        "Each Heading 2 topic is nested under its parent Heading 1 chapter in the ditamap",
+        "Every topic href in the ditamap points to a file that exists",
+        "All .dita and .ditamap files are well-formed XML",
+        "The 3 embedded images are copied to a separate images/ folder and referenced with <fig><image href> in 4.2 Placement, 5.2 Basic Operation and 5.3 Operating Modes",
+        "Every image href in the topics points to a file that exists in images/"
+      ]
+    }
+  ]
+}
